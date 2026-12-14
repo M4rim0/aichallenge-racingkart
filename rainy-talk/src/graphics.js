@@ -169,6 +169,11 @@
       'radial-gradient(circle at 52% 80%, rgba(243,238,228,.22) 0 4%, transparent 10%),' +
       'linear-gradient(160deg, #1B1F33 0%, #2B3A5C 45%, #5F8BA3 100%)';
     if (!file) return `background-image:${fallback}`;
+    // HTML 版：写真はファイル内に埋め込み済み（なければ仮画像）
+    if (window.RT_PHOTOS) {
+      const src = window.RT_PHOTOS[file];
+      return src ? `background-image:url("${src}"),${fallback}` : `background-image:${fallback}`;
+    }
     // url() が読めない場合はその層が描画されず、下のグラデーションが見える
     return `background-image:url("../assets/photos/${encodeURI(file)}"),${fallback}`;
   }

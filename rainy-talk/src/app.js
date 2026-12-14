@@ -214,14 +214,53 @@
     }
   }, { passive: false });
 
-  /* ================= スマホ枠をウィンドウに合わせて拡大縮小 ================= */
+  /* ================= 表示サイズの調整 =================
+   * PC：スマホ型の枠をウィンドウに合わせて拡大縮小
+   * スマホ（幅 600px 以下）：枠なしで端末いっぱいに表示（幅に合わせて拡大縮小、高さは端末に合わせる）
+   */
   function fit() {
     const phone = $('#phone');
-    const w = phone.offsetWidth, h = phone.offsetHeight;
-    const scale = Math.min((window.innerHeight - 32) / h, (window.innerWidth - 32) / w);
-    phone.style.transform = `scale(${scale})`;
+    const W = window.innerWidth, H = window.innerHeight;
+    const mobile = W <= 600;
+    document.body.classList.toggle('mobile', mobile);
+    if (mobile) {
+      let scale = W / 390, h = H / scale, x = 0;
+      if (h < 600) { scale = H / 600; h = 600; x = (W - 390 * scale) / 2; }   // 横向きなど
+      const cs = getComputedStyle(document.documentElement);
+      phone.style.setProperty('--h', h + 'px');
+      phone.style.setProperty('--x', x + 'px');
+      phone.style.setProperty('--safe-top', (parseFloat(cs.getPropertyValue('--sat')) || 0) / scale + 'px');
+      phone.style.setProperty('--safe-bottom', (parseFloat(cs.getPropertyValue('--sab')) || 0) / scale + 'px');
+      phone.style.transform = `scale(${scale})`;
+      document.body.classList.toggle('short', h < 780);
+    } else {
+      phone.style.removeProperty('--h');
+      document.body.classList.remove('short');
+      const w = phone.offsetWidth, h = phone.offsetHeight;
+      phone.style.transform = `scale(${Math.min((H - 32) / h, (W - 32) / w)})`;
+    }
   }
   window.addEventListener('resize', fit);
+
+  /* ================= スマホ用：左右スワイプで画面を切り替え =================
+   * 左へスワイプ：1 → 2 → 3（雨がやむ演出）→ 4 ／ 右へスワイプ：戻る
+   * 1 の画面で右へスワイプ：最初の状態にリセット
+   */
+  let touch = null;
+  document.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    touch = e.touches.length === 1 && !e.target.closest('.hscroll') ? { x: t.clientX, y: t.clientY } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!touch) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    if (dx < 0 && state.view < 4) show(state.view + 1);
+    else if (dx > 0 && state.view > 1) show(state.view - 1);
+    else if (dx > 0 && state.view === 1) reset();
+  }, { passive: true });
 
   /* ================= 初期化 ================= */
   document.title = D.ui.appName;

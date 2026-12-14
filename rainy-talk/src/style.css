@@ -12,6 +12,8 @@
 }
 
 :root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
   --navy: #1B1F33;
   --navy-2: #222844;
   --navy-3: #2C3354;
@@ -356,3 +358,35 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   pointer-events: none; letter-spacing: .04em;
 }
 #keyhint.hidden { display: none; }
+
+/* =========================================================
+ * スマホ表示（幅 600px 以下）：枠なしで画面いっぱいに表示
+ * 390px 幅のデザインを端末の幅に合わせて拡大縮小し、高さは端末に合わせる
+ * ========================================================= */
+body { -webkit-tap-highlight-color: transparent; }
+body.mobile #stage { display: block; background: var(--navy); }
+body.mobile #phone {
+  width: 390px; height: var(--h); padding: 0; border-radius: 0;
+  background: var(--navy); box-shadow: none; transform-origin: 0 0;
+  position: absolute; top: 0; left: var(--x, 0px);
+}
+body.mobile #screen { height: var(--h); border-radius: 0; }
+body.mobile .island, body.mobile .statusbar, body.mobile #keyhint { display: none; }
+body.mobile .view { top: calc(var(--safe-top, 0px) + 6px); }
+body.mobile #view-1::before { top: -60px; }
+body.mobile #view-2, body.mobile #view-3, body.mobile #view-4 { bottom: calc(84px + var(--safe-bottom, 0px)); }
+body.mobile #mini { height: calc(84px + var(--safe-bottom, 0px)); padding-bottom: calc(10px + var(--safe-bottom, 0px)); }
+
+/* 画面の高さが足りないとき（ブラウザのバー込みのスマホなど）は少し詰める */
+body.short #view-1 { gap: 10px; padding-bottom: 12px; }
+body.short .player-head { padding: 12px 12px 10px; }
+body.short .disc.big { --s: 200px; }
+body.short .player-graph { height: 96px; padding: 8px 14px 10px; }
+body.short .latest { height: 104px; }
+body.short .latest p { font-size: 13px; }
+body.short .latest-photo { width: 92px; }
+body.short #view-3 { padding-top: 6px; }
+body.short .big-title { font-size: 28px; margin: 2px 0 14px; }
+body.short .stash { zoom: .76; }
+body.short .lib-title { margin-top: 2px; }
+body.short .lib-h { margin-top: 8px; }
