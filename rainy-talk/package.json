@@ -1,0 +1,34 @@
+{
+  "name": "rainy-talk",
+  "productName": "Rainy Talk",
+  "version": "1.0.0",
+  "description": "Rainy Talk - 雨の日にだけ開く、世界の雨宿りSNS（発表用モックアップ）",
+  "main": "main.js",
+  "author": "Rainy Talk Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "jp.example.rainytalk",
+    "productName": "Rainy Talk",
+    "artifactName": "RainyTalk-${version}-portable.exe",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "assets/**/*",
+      "!assets/photos/README.md"
+    ],
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "signAndEditExecutable": false
+    }
+  }
+}

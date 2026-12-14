@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'">
+  <title>Rainy Talk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="phone">
+      <div id="screen">
+        <div class="island"></div>
+        <div class="statusbar dot"><span id="sb-time"></span><span class="sb-icons">
+          <i></i><i></i><i></i><i></i><b></b></span></div>
+
+        <!-- 1. Now raining（フルプレーヤー） -->
+        <section class="view" id="view-1"></section>
+        <!-- 2. Counter（チャット） -->
+        <section class="view" id="view-2"></section>
+        <!-- 3. Rain stopped -->
+        <section class="view" id="view-3"></section>
+        <!-- 4. Library（晴れの日） -->
+        <section class="view" id="view-4"></section>
+
+        <!-- ミニプレーヤー（1 以外で表示） -->
+        <div id="mini" role="button" tabindex="-1"></div>
+      </div>
+    </div>
+  </div>
+  <div id="keyhint"></div>
+
+  <script src="data.js"></script>
+  <script src="graphics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
